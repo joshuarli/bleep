@@ -1,6 +1,7 @@
 .PHONY: lint test clean
 
 lint:
+	pnpm run stamp
 	pnpm run lint
 	pnpm run typecheck
 
