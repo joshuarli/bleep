@@ -6,7 +6,7 @@ The roadmap, [docs/roadmap.md](docs/roadmap.md), holds all current and future wo
 
 ## Commands
 
-- `pnpm install --frozen-lockfile` — install from the stuff npm registry with the pinned Node 26.13.1 and pnpm 12.21.0. Deployed functions pin Node 24.
+- `pnpm install --frozen-lockfile` — install from the stuff npm registry with the pinned Node 26.14.0 and pnpm 12.21.0. Deployed functions pin Node 24.
 - `pnpm run check` — stamp the build, lint, type-check, and test.
 - `pnpm test` — stamp the build and run the `node:test` suite.
 - `pnpm run accept:foundation` — check, test, build both providers, and run the probe contract under `workerd`.
