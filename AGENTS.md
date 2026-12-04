@@ -2,11 +2,11 @@
 
 One Vite + TypeScript frontend probes Cloudflare Workers and Vercel Fluid from the browser and plots both destinations on one timeline. `docs/` holds the detail.
 
-The roadmap, [docs/roadmap.md](docs/roadmap.md), holds all current and future work; its Status is the resume point.
+The roadmap, [docs/roadmap.md](docs/roadmap.md), holds current and future work. It records none yet.
 
 ## Commands
 
-- `pnpm install --frozen-lockfile` — install from the stuff npm registry with the pinned Node 26.14.0 and pnpm 12.21.0. Deployed functions pin Node 24.
+- `pnpm install --frozen-lockfile` — install from the stuff npm registry with Node 26.13.1 or newer (`engines`; CI pins 26.13.1) and pnpm 12.21.0. Deployed functions pin Node 24.
 - `pnpm run check` — stamp the build, lint, type-check, and test.
 - `pnpm test` — stamp the build and run the `node:test` suite.
 - `pnpm run accept:foundation` — check, test, build both providers, and run the probe contract under `workerd`.
