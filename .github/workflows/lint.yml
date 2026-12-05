@@ -27,7 +27,20 @@ jobs:
       - name: Install job tools
         shell: sh
         run: apk add --no-cache bash curl make tar xz
-      - name: Fetch the tools lock without git
+      - name: Check out the tools lock before git exists
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out buildlib
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: laputa-systems/buildlib
+          ref: 232ff3c587ba7561129c22dbec21348ec315a534 # v0.9.0
+          path: .work/buildlib
+          persist-credentials: false
+      - name: Install owned tools
+        run: .work/buildlib/setup/buildlib tools install git node --lock .github/tools.lock.json --cache "$RUNNER_TEMP/laputa-tools" >> "$GITHUB_PATH"
+      - name: Check out the repository with git
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -35,13 +48,5 @@ jobs:
         with:
           version: 12.21.0
           install: false
-      - uses: laputa-systems/buildlib/setup@232ff3c587ba7561129c22dbec21348ec315a534 # v0.9.0
-        with:
-          tools: git node
-          lock: .github/tools.lock.json
-      - name: Check out the repository with git
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
       - run: pnpm install --frozen-lockfile
       - run: make lint
